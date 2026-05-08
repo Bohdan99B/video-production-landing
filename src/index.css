@@ -1,0 +1,124 @@
+:root {
+  --page-bg: #050609;
+  --surface: rgba(255, 255, 255, 0.055);
+  --surface-strong: rgba(255, 255, 255, 0.09);
+  --text: #f6f2ea;
+  --muted: #a5a1aa;
+  --dim: #6f6a78;
+  --line: rgba(255, 255, 255, 0.12);
+  --hot: #ff3d8b;
+  --cyan: #37e5ff;
+  --lime: #ceff45;
+  --amber: #ffb347;
+  --violet: #8a5cff;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  --radius: 8px;
+  --max-width: 1180px;
+  --font-main:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+
+  color: var(--text);
+  background: var(--page-bg);
+  font-family: var(--font-main);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100svh;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 14% 12%, rgba(255, 61, 139, 0.16), transparent 30rem),
+    radial-gradient(circle at 82% 8%, rgba(55, 229, 255, 0.16), transparent 28rem),
+    linear-gradient(135deg, #050609 0%, #0b0c12 44%, #050609 100%);
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  opacity: 0.24;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgba(255, 255, 255, 0.12) 3px
+  );
+  mix-blend-mode: overlay;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  border: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+section {
+  scroll-margin-top: 112px;
+}
+
+::selection {
+  color: #08090d;
+  background: var(--lime);
+}
+
+@media (min-width: 1024px) {
+  section {
+    scroll-margin-top: 104px;
+  }
+}
